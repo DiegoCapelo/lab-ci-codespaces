@@ -1,0 +1,31 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Ejecutar comandos Linux
+        run: |
+          echo "Iniciando CI..."
+          mkdir -p test-ci
+          echo "Archivo creado desde pipeline CI" > test-ci/archivo.txt
+          cat test-ci/archivo.txt
+          test -s test-ci/archivo.txt
+          ls -la
+
+      - name: Validar existencia de README.md
+        run: |
+          if [ -f "README.md" ]; then
+            echo "Validación exitosa: README.md existe."
+          else
+            echo "Error: falta el archivo README.md"
+            exit 1
+          fi
